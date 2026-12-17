@@ -1,0 +1,13 @@
+name: dart_flow_control_example
+description: Example app demonstrating dart_flow_control widgets and controllers.
+publish_to: none
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  dart_flow_control:
+    path: ../
+  flutter:
+    sdk: flutter
