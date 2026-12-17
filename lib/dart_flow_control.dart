@@ -5,7 +5,7 @@
 /// ([DebouncedBuilder], [ThrottledTap], [AsyncSearchController]) to eliminate
 /// duplicate API calls, double-taps, out-of-order async race conditions, and
 /// `setState() called after dispose()` errors.
-library dart_flow_control;
+library;
 
 export 'src/core/async_latest_runner.dart';
 export 'src/core/debouncer.dart';

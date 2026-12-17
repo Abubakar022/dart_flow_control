@@ -21,14 +21,6 @@ enum AsyncSearchStatus {
 /// Immutable state emitted by [AsyncSearchController].
 @immutable
 class AsyncSearchState<T> {
-  const AsyncSearchState._({
-    required this.status,
-    required this.query,
-    this.data,
-    this.error,
-    this.stackTrace,
-  });
-
   /// Creates an idle state with no active search.
   const AsyncSearchState.idle({this.query = ''})
       : status = AsyncSearchStatus.idle,
@@ -139,20 +131,20 @@ class AsyncSearchState<T> {
 class AsyncSearchController<T> extends ValueNotifier<AsyncSearchState<T>> {
   /// Creates an [AsyncSearchController] backed by [onSearch].
   AsyncSearchController({
-    required Future<T> Function(String query) onSearch,
+    required this.onSearch,
     Duration debounceDuration = const Duration(milliseconds: 300),
     Duration? maxWait,
     this.trimQuery = true,
     this.searchOnEmpty = false,
-  })  : _onSearch = onSearch,
-        _debouncer = Debouncer(
+  })  : _debouncer = Debouncer(
           duration: debounceDuration,
           maxWait: maxWait,
         ),
         _runner = AsyncLatestRunner<T>(),
         super(AsyncSearchState<T>.idle());
 
-  final Future<T> Function(String query) _onSearch;
+  /// The asynchronous search callback invoked with the debounced query.
+  final Future<T> Function(String query) onSearch;
   final Debouncer _debouncer;
   final AsyncLatestRunner<T> _runner;
 
@@ -228,7 +220,7 @@ class AsyncSearchController<T> extends ValueNotifier<AsyncSearchState<T>> {
   Future<void> _executeSearch(String query) async {
     if (_isDisposed) return;
     try {
-      final result = await _runner.run(() => _onSearch(query));
+      final result = await _runner.run(() => onSearch(query));
       if (_isDisposed || result == null) return;
       value = AsyncSearchState<T>.data(query: query, data: result);
     } catch (error, stackTrace) {
