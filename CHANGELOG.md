@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Formatted `lib/src/widgets/async_search_controller.dart` with `dart format .` to satisfy pub.dev static analysis checks.
+
 ## 1.0.0
 
 - Initial production release of `dart_flow_control`.

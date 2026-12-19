@@ -7,8 +7,9 @@ import 'package:dart_flow_control/dart_flow_control.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('randomized stress simulation across all core controllers',
-      (tester) async {
+  testWidgets('randomized stress simulation across all core controllers', (
+    tester,
+  ) async {
     final rng = Random(42);
     var now = DateTime(2026, 1, 1, 12, 0, 0);
 
@@ -71,16 +72,18 @@ void main() {
 
       final delayMs = rng.nextInt(120) + 10;
       unawaited(
-        runner.run(() async {
-          await Future<void>.delayed(Duration(milliseconds: delayMs));
-          return step;
-        }).then((value) {
-          if (value == null) {
-            asyncSuperseded++;
-          } else {
-            asyncResolved++;
-          }
-        }),
+        runner
+            .run(() async {
+              await Future<void>.delayed(Duration(milliseconds: delayMs));
+              return step;
+            })
+            .then((value) {
+              if (value == null) {
+                asyncSuperseded++;
+              } else {
+                asyncResolved++;
+              }
+            }),
       );
     }
 
@@ -100,7 +103,9 @@ void main() {
     print('Throttler runs      : $throttledExecutions');
     print('SlidingWindow allow : $slidingAllowed');
     print('TokenBucket allow   : $tokenAllowed');
-    print('AsyncLatest resolved: $asyncResolved (superseded: $asyncSuperseded)');
+    print(
+      'AsyncLatest resolved: $asyncResolved (superseded: $asyncSuperseded)',
+    );
 
     expect(debouncedExecutions, greaterThan(0));
     expect(throttledExecutions, greaterThan(0));

@@ -10,43 +10,46 @@ void main() {
       );
     });
 
-    testWidgets('leading throttle blocks rapid taps and tracks remainingCooldown',
-        (tester) async {
-      var now = DateTime(2026, 1, 1, 12, 0, 0);
-      final throttler = Throttler(
-        duration: const Duration(milliseconds: 500),
-        clock: () => now,
-      );
-      final calls = <int>[];
+    testWidgets(
+      'leading throttle blocks rapid taps and tracks remainingCooldown',
+      (tester) async {
+        var now = DateTime(2026, 1, 1, 12, 0, 0);
+        final throttler = Throttler(
+          duration: const Duration(milliseconds: 500),
+          clock: () => now,
+        );
+        final calls = <int>[];
 
-      expect(throttler.isCoolingDown, isFalse);
-      expect(throttler.remainingCooldown, Duration.zero);
+        expect(throttler.isCoolingDown, isFalse);
+        expect(throttler.remainingCooldown, Duration.zero);
 
-      throttler.run(() => calls.add(1));
-      expect(calls, [1]);
-      expect(throttler.isCoolingDown, isTrue);
-      expect(throttler.remainingCooldown, const Duration(milliseconds: 500));
+        throttler.run(() => calls.add(1));
+        expect(calls, [1]);
+        expect(throttler.isCoolingDown, isTrue);
+        expect(throttler.remainingCooldown, const Duration(milliseconds: 500));
 
-      now = now.add(const Duration(milliseconds: 200));
-      await tester.pump(const Duration(milliseconds: 200));
-      throttler.run(() => calls.add(2));
-      expect(calls, [1]);
-      expect(throttler.remainingCooldown, const Duration(milliseconds: 300));
+        now = now.add(const Duration(milliseconds: 200));
+        await tester.pump(const Duration(milliseconds: 200));
+        throttler.run(() => calls.add(2));
+        expect(calls, [1]);
+        expect(throttler.remainingCooldown, const Duration(milliseconds: 300));
 
-      now = now.add(const Duration(milliseconds: 300));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(throttler.isCoolingDown, isFalse);
-      expect(throttler.remainingCooldown, Duration.zero);
+        now = now.add(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(throttler.isCoolingDown, isFalse);
+        expect(throttler.remainingCooldown, Duration.zero);
 
-      throttler.run(() => calls.add(3));
-      expect(calls, [1, 3]);
+        throttler.run(() => calls.add(3));
+        expect(calls, [1, 3]);
 
-      await tester.pump(const Duration(milliseconds: 500));
-      throttler.dispose();
-    });
+        await tester.pump(const Duration(milliseconds: 500));
+        throttler.dispose();
+      },
+    );
 
-    testWidgets('trailing only queues latest action until cooldown completes',
-        (tester) async {
+    testWidgets('trailing only queues latest action until cooldown completes', (
+      tester,
+    ) async {
       var now = DateTime(2026, 1, 1);
       final throttler = Throttler(
         duration: const Duration(milliseconds: 400),
@@ -73,34 +76,36 @@ void main() {
       throttler.dispose();
     });
 
-    testWidgets('leading and trailing executes first immediately and latest after',
-        (tester) async {
-      var now = DateTime(2026, 1, 1);
-      final throttler = Throttler(
-        duration: const Duration(milliseconds: 300),
-        leading: true,
-        trailing: true,
-        clock: () => now,
-      );
-      final calls = <int>[];
+    testWidgets(
+      'leading and trailing executes first immediately and latest after',
+      (tester) async {
+        var now = DateTime(2026, 1, 1);
+        final throttler = Throttler(
+          duration: const Duration(milliseconds: 300),
+          leading: true,
+          trailing: true,
+          clock: () => now,
+        );
+        final calls = <int>[];
 
-      throttler.run(() => calls.add(1));
-      expect(calls, [1]);
+        throttler.run(() => calls.add(1));
+        expect(calls, [1]);
 
-      throttler.run(() => calls.add(2));
-      throttler.run(() => calls.add(3));
-      expect(calls, [1]);
+        throttler.run(() => calls.add(2));
+        throttler.run(() => calls.add(3));
+        expect(calls, [1]);
 
-      now = now.add(const Duration(milliseconds: 300));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(calls, [1, 3]);
+        now = now.add(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(calls, [1, 3]);
 
-      now = now.add(const Duration(milliseconds: 300));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(throttler.isCoolingDown, isFalse);
+        now = now.add(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(throttler.isCoolingDown, isFalse);
 
-      throttler.dispose();
-    });
+        throttler.dispose();
+      },
+    );
 
     testWidgets('reset clears cooldown and pending action', (tester) async {
       final throttler = Throttler(
@@ -128,8 +133,9 @@ void main() {
       throttler.dispose();
     });
 
-    testWidgets('dispose cancels timers and ignores subsequent calls',
-        (tester) async {
+    testWidgets('dispose cancels timers and ignores subsequent calls', (
+      tester,
+    ) async {
       final throttler = Throttler(
         duration: const Duration(milliseconds: 500),
         leading: false,

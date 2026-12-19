@@ -6,15 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Widget harness(Widget child) {
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: child,
-    );
+    return Directionality(textDirection: TextDirection.ltr, child: child);
   }
 
   group('DebouncedBuilder', () {
-    testWidgets('debounces rapid value changes and notifies onDebounced',
-        (tester) async {
+    testWidgets('debounces rapid value changes and notifies onDebounced', (
+      tester,
+    ) async {
       final committed = <String>[];
       var currentValue = 'a';
 
@@ -62,8 +60,9 @@ void main() {
       expect(committed, ['abc']);
     });
 
-    testWidgets('unmounting while pending disposes cleanly without errors',
-        (tester) async {
+    testWidgets('unmounting while pending disposes cleanly without errors', (
+      tester,
+    ) async {
       var value = 'initial';
 
       await tester.pumpWidget(
@@ -93,8 +92,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('recreates debouncer when configuration changes',
-        (tester) async {
+    testWidgets('recreates debouncer when configuration changes', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         harness(
           DebouncedBuilder<String>(
@@ -121,7 +121,9 @@ void main() {
   });
 
   group('ThrottledTap', () {
-    testWidgets('blocks double-taps and exposes cooldown state', (tester) async {
+    testWidgets('blocks double-taps and exposes cooldown state', (
+      tester,
+    ) async {
       var tapCount = 0;
 
       await tester.pumpWidget(
@@ -165,8 +167,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
     });
 
-    testWidgets('passes null trigger when onTap is null and disposes cleanly',
-        (tester) async {
+    testWidgets('passes null trigger when onTap is null and disposes cleanly', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         harness(
           ThrottledTap(
@@ -187,10 +190,7 @@ void main() {
             duration: const Duration(milliseconds: 500),
             onTap: () {},
             builder: (context, trigger, isCoolingDown, remaining) {
-              return GestureDetector(
-                onTap: trigger,
-                child: const Text('tap'),
-              );
+              return GestureDetector(onTap: trigger, child: const Text('tap'));
             },
           ),
         ),
@@ -227,8 +227,9 @@ void main() {
       expect(dataA.toString(), contains('AsyncSearchState<int>'));
     });
 
-    testWidgets('debounces queries and discards stale out-of-order responses',
-        (tester) async {
+    testWidgets('debounces queries and discards stale out-of-order responses', (
+      tester,
+    ) async {
       final completers = <String, Completer<String>>{};
       final controller = AsyncSearchController<String>(
         debounceDuration: const Duration(milliseconds: 300),
@@ -275,8 +276,9 @@ void main() {
       controller.dispose();
     });
 
-    testWidgets('handles empty queries, clear, searchNow, and errors',
-        (tester) async {
+    testWidgets('handles empty queries, clear, searchNow, and errors', (
+      tester,
+    ) async {
       final controller = AsyncSearchController<List<String>>(
         debounceDuration: const Duration(milliseconds: 200),
         onSearch: (query) async {

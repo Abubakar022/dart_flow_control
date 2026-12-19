@@ -18,9 +18,7 @@ void main() {
     });
 
     testWidgets('trailing edge collapses rapid calls', (tester) async {
-      final debouncer = Debouncer(
-        duration: const Duration(milliseconds: 300),
-      );
+      final debouncer = Debouncer(duration: const Duration(milliseconds: 300));
       final calls = <int>[];
 
       debouncer.run(() => calls.add(1));
@@ -40,8 +38,9 @@ void main() {
       debouncer.dispose();
     });
 
-    testWidgets('leading only executes immediately and ignores burst',
-        (tester) async {
+    testWidgets('leading only executes immediately and ignores burst', (
+      tester,
+    ) async {
       final debouncer = Debouncer(
         duration: const Duration(milliseconds: 300),
         leading: true,
@@ -66,30 +65,31 @@ void main() {
     });
 
     testWidgets(
-        'leading and trailing executes first immediately and last after quiet',
-        (tester) async {
-      final debouncer = Debouncer(
-        duration: const Duration(milliseconds: 300),
-        leading: true,
-        trailing: true,
-      );
-      final calls = <int>[];
+      'leading and trailing executes first immediately and last after quiet',
+      (tester) async {
+        final debouncer = Debouncer(
+          duration: const Duration(milliseconds: 300),
+          leading: true,
+          trailing: true,
+        );
+        final calls = <int>[];
 
-      debouncer.run(() => calls.add(1));
-      expect(calls, [1]);
+        debouncer.run(() => calls.add(1));
+        expect(calls, [1]);
 
-      await tester.pump(const Duration(milliseconds: 100));
-      debouncer.run(() => calls.add(2));
-      debouncer.run(() => calls.add(3));
-      expect(calls, [1]);
-      expect(debouncer.isPending, isTrue);
+        await tester.pump(const Duration(milliseconds: 100));
+        debouncer.run(() => calls.add(2));
+        debouncer.run(() => calls.add(3));
+        expect(calls, [1]);
+        expect(debouncer.isPending, isTrue);
 
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(calls, [1, 3]);
-      expect(debouncer.isPending, isFalse);
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(calls, [1, 3]);
+        expect(debouncer.isPending, isFalse);
 
-      debouncer.dispose();
-    });
+        debouncer.dispose();
+      },
+    );
 
     testWidgets('neither leading nor trailing is a safe no-op', (tester) async {
       final debouncer = Debouncer(
@@ -107,8 +107,9 @@ void main() {
       debouncer.dispose();
     });
 
-    testWidgets('maxWait forces periodic execution during continuous burst',
-        (tester) async {
+    testWidgets('maxWait forces periodic execution during continuous burst', (
+      tester,
+    ) async {
       final debouncer = Debouncer(
         duration: const Duration(milliseconds: 300),
         maxWait: const Duration(milliseconds: 500),
@@ -126,11 +127,10 @@ void main() {
       debouncer.dispose();
     });
 
-    testWidgets('flush executes pending action immediately and clears timers',
-        (tester) async {
-      final debouncer = Debouncer(
-        duration: const Duration(milliseconds: 300),
-      );
+    testWidgets('flush executes pending action immediately and clears timers', (
+      tester,
+    ) async {
+      final debouncer = Debouncer(duration: const Duration(milliseconds: 300));
       var count = 0;
 
       debouncer.flush();
@@ -149,11 +149,10 @@ void main() {
       debouncer.dispose();
     });
 
-    testWidgets('cancel discards pending action without executing',
-        (tester) async {
-      final debouncer = Debouncer(
-        duration: const Duration(milliseconds: 300),
-      );
+    testWidgets('cancel discards pending action without executing', (
+      tester,
+    ) async {
+      final debouncer = Debouncer(duration: const Duration(milliseconds: 300));
       var count = 0;
 
       debouncer.run(() => count++);
@@ -168,8 +167,9 @@ void main() {
       debouncer.dispose();
     });
 
-    testWidgets('dispose cancels timers and makes subsequent calls no-ops',
-        (tester) async {
+    testWidgets('dispose cancels timers and makes subsequent calls no-ops', (
+      tester,
+    ) async {
       final debouncer = Debouncer(
         duration: const Duration(milliseconds: 300),
         maxWait: const Duration(milliseconds: 500),

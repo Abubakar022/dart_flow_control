@@ -23,26 +23,22 @@ enum AsyncSearchStatus {
 class AsyncSearchState<T> {
   /// Creates an idle state with no active search.
   const AsyncSearchState.idle({this.query = ''})
-      : status = AsyncSearchStatus.idle,
-        data = null,
-        error = null,
-        stackTrace = null;
+    : status = AsyncSearchStatus.idle,
+      data = null,
+      error = null,
+      stackTrace = null;
 
   /// Creates a loading state for [query], optionally retaining prior [data].
-  const AsyncSearchState.loading({
-    required this.query,
-    this.data,
-  })  : status = AsyncSearchStatus.loading,
-        error = null,
-        stackTrace = null;
+  const AsyncSearchState.loading({required this.query, this.data})
+    : status = AsyncSearchStatus.loading,
+      error = null,
+      stackTrace = null;
 
   /// Creates a data state for [query] with [data].
-  const AsyncSearchState.data({
-    required this.query,
-    required T this.data,
-  })  : status = AsyncSearchStatus.data,
-        error = null,
-        stackTrace = null;
+  const AsyncSearchState.data({required this.query, required T this.data})
+    : status = AsyncSearchStatus.data,
+      error = null,
+      stackTrace = null;
 
   /// Creates an error state for [query] with [error] and optional [stackTrace].
   const AsyncSearchState.error({
@@ -136,12 +132,9 @@ class AsyncSearchController<T> extends ValueNotifier<AsyncSearchState<T>> {
     Duration? maxWait,
     this.trimQuery = true,
     this.searchOnEmpty = false,
-  })  : _debouncer = Debouncer(
-          duration: debounceDuration,
-          maxWait: maxWait,
-        ),
-        _runner = AsyncLatestRunner<T>(),
-        super(AsyncSearchState<T>.idle());
+  }) : _debouncer = Debouncer(duration: debounceDuration, maxWait: maxWait),
+       _runner = AsyncLatestRunner<T>(),
+       super(AsyncSearchState<T>.idle());
 
   /// The asynchronous search callback invoked with the debounced query.
   final Future<T> Function(String query) onSearch;
@@ -178,10 +171,7 @@ class AsyncSearchController<T> extends ValueNotifier<AsyncSearchState<T>> {
       return;
     }
 
-    value = AsyncSearchState<T>.loading(
-      query: normalized,
-      data: value.data,
-    );
+    value = AsyncSearchState<T>.loading(query: normalized, data: value.data);
 
     _debouncer.run(() {
       _executeSearch(normalized);
@@ -202,10 +192,7 @@ class AsyncSearchController<T> extends ValueNotifier<AsyncSearchState<T>> {
       return;
     }
 
-    value = AsyncSearchState<T>.loading(
-      query: normalized,
-      data: value.data,
-    );
+    value = AsyncSearchState<T>.loading(query: normalized, data: value.data);
     _executeSearch(normalized);
   }
 

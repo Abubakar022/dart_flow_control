@@ -3,7 +3,7 @@ description: >-
   Zero-dependency Dart & Flutter concurrency and UI flow-control toolkit with
   debouncing, throttling, rate limiting, race-condition-free async runners, and
   lifecycle-safe widgets.
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/Abubakar022/dart_flow_control
 issue_tracker: https://github.com/Abubakar022/dart_flow_control/issues
 topics:
